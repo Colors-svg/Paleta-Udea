@@ -847,13 +847,14 @@ function initLogoStudio() {
     const safeUnit = escapeXml(unit);
 
     if (layout === 'horizontal') {
-      // Horizontal oficial: escudo a la izquierda, bloque tipográfico a la derecha
-      // y dependencia centrada abajo en el eje del bloque tipográfico (Manual §2.1).
+      // Horizontal oficial: escudo a la izquierda (~93% del viewBox) y
+      // bloque tipográfico a la derecha (~82%), letra grande como el manual.
+      // Dependencia centrada en el eje del bloque (x=307), al 75% de su ancho.
       const hasUnit = unit && unit.length > 0;
       const fs = unitFontSize(unit);
 
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 150" width="490" height="150">
-  <title>Logosímbolo horizontal UdeA${hasUnit ? ' — ' + safeUnit : ''}</title>
+  <title>Logosímbodo horizontal UdeA${hasUnit ? ' — ' + safeUnit : ''}</title>
   <desc>Escudo con horquillado de 1922 a la izquierda y leyenda UNIVERSIDAD DE ANTIOQUIA a la derecha${hasUnit ? ', con la dependencia ' + safeUnit + ' centrada en la parte inferior' : ''}.</desc>
   <style>
     .udea-fill { fill: ${color}; }
@@ -867,18 +868,18 @@ function initLogoStudio() {
   </style>
   <g id="marca-udea-horizontal" class="udea-fill">
     <!-- Emblema UdeA con Horquillado y Orla -->
-    <g transform="translate(-21.9, -2.4) scale(0.82)">
+    <g transform="translate(-6, 6) scale(0.78)">
       <path id="escudo-orla" fill-rule="evenodd" clip-rule="evenodd" d="${pShield}" />
     </g>
 
-    <!-- Bloque Tipográfico Principal: UNIVERSIDAD DE ANTIOQUIA -->
-    <g transform="translate(110, -329.1) scale(1.95)">
+    <!-- Bloque Tipográfico Principal: UNIVERSIDAD DE ANTIOQUIA (grande) -->
+    <g transform="translate(125, -260) scale(1.72)">
       <path id="texto-universidad" fill-rule="evenodd" clip-rule="evenodd" d="${pMainText}" />
     </g>
 
     ${hasUnit ? `
-    <!-- Dependencia / Unidad Académica (Times Bold, centrada en el bloque) -->
-    <text x="307" y="134" class="udea-subtext">${safeUnit}</text>
+    <!-- Dependencia / Unidad Académica (Times Bold, centrada al 75% del bloque) -->
+    <text x="307" y="130" class="udea-subtext">${safeUnit}</text>
     ` : ''}
   </g>
 </svg>`;
