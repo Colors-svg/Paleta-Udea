@@ -633,14 +633,53 @@ function initLogoStudio() {
     if (chip) chip.classList.add('active');
   }
 
+  // Selección de chip activo por valor HEX
+  function setActiveChipByHex(hex) {
+    const target = String(hex || '').toUpperCase();
+    let found = false;
+    document.querySelectorAll('.studio-color-chip').forEach(c => {
+      const chipHex = String(c.getAttribute('data-hex') || '').toUpperCase();
+      if (chipHex === target && !found) {
+        c.classList.add('active');
+        found = true;
+      } else {
+        c.classList.remove('active');
+      }
+    });
+  }
+
   function applyLogoColor(hex, chip) {
     studioState.logoColor = hex;
     if (currentColorHex) currentColorHex.textContent = hex;
     if (customPicker) customPicker.value = hex;
     if (customHex) customHex.value = hex;
-    markActiveChip(null, chip);
+    if (chip) {
+      markActiveChip(null, chip);
+    } else {
+      setActiveChipByHex(hex);
+    }
     updateNormFlag(hex);
     renderStudioSVG();
+  }
+
+  // Función inteligente para evitar que el logo quede invisible:
+  // Ajusta automáticamente el color del logo a la norma institucional (#FFFFFF en oscuros, #026937 en claros)
+  function autoAdjustLogoColorForBackground(bg) {
+    const darkBg = bg && bg !== 'transparent' && (DARK_BGS.includes(bg) || isDarkHex(bg));
+    const currentHex = String(studioState.logoColor || '').toUpperCase();
+
+    if (darkBg) {
+      // Sobre fondo oscuro: el logo verde (#026937) o negro (#0F172A) queda invisible.
+      // Si el color actual no tiene buen contraste (ej. verde, negro u otro oscuro), pasar a Blanco Puro (#FFFFFF)
+      if (currentHex === '#026937' || currentHex === '#0F172A' || isDarkHex(currentHex)) {
+        applyLogoColor('#FFFFFF', null);
+      }
+    } else {
+      // Sobre fondo claro o transparente: el logo blanco (#FFFFFF) queda invisible.
+      if (currentHex === '#FFFFFF') {
+        applyLogoColor('#026937', null);
+      }
+    }
   }
 
   function updateNormFlag(hex) {
@@ -781,7 +820,9 @@ function initLogoStudio() {
         artboard.style.backgroundColor = bg;
       }
 
-      // Si el fondo es oscuro y el logo está oscuro, o viceversa, avisar sutilmente
+      // Función de ajuste automático: evita que el logo quede invisible al cambiar el fondo
+      autoAdjustLogoColorForBackground(bg);
+
       renderStudioSVG();
     });
   });
@@ -828,11 +869,12 @@ function initLogoStudio() {
     return '#35944B';
   }
 
-  // Tamaño del subtítulo: 75% del ancho del bloque de marca (140–474 = 334 → máx 250)
+  // Tamaño del subtítulo en viewBox 1024x330:
+  // Centrado en el eje del logosímbolo completo (x=512), tamaño proporcional con límite superior 54px
   function unitFontSize(text) {
     const len = String(text || '').length;
-    const fit = 250 / (0.52 * Math.max(len, 1));
-    return Math.max(12, Math.min(27, Math.floor(fit)));
+    const fit = 960 / (0.46 * Math.max(len, 1));
+    return Math.max(24, Math.min(54, Math.floor(fit)));
   }
 
   function generateSVGString() {
@@ -847,15 +889,17 @@ function initLogoStudio() {
     const safeUnit = escapeXml(unit);
 
     if (layout === 'horizontal') {
-      // Horizontal oficial: escudo a la izquierda (~93% del viewBox) y
-      // bloque tipográfico a la derecha (~82%), letra grande como el manual.
-      // Dependencia centrada en el eje del bloque (x=307), al 75% de su ancho.
+      // Horizontal institucional oficial (Manual §2.1):
+      // - Escudo horquillado con año fundacional 1803 a la izquierda.
+      // - Bloque UNIVERSIDAD DE ANTIOQUIA a la derecha con proporción oficial.
+      // - Nombre de la dependencia centrado en la parte inferior de todo el logosímbolo en Times New Roman Bold (#35944B o blanco en oscuros).
       const hasUnit = unit && unit.length > 0;
       const fs = unitFontSize(unit);
+      const vbH = hasUnit ? 330 : 260;
 
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 150" width="490" height="150">
-  <title>Logosímbodo horizontal UdeA${hasUnit ? ' — ' + safeUnit : ''}</title>
-  <desc>Escudo con horquillado de 1922 a la izquierda y leyenda UNIVERSIDAD DE ANTIOQUIA a la derecha${hasUnit ? ', con la dependencia ' + safeUnit + ' centrada en la parte inferior' : ''}.</desc>
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 ${vbH}" width="1024" height="${vbH}">
+  <title>Logosímbolo horizontal UdeA${hasUnit ? ' — ' + safeUnit : ''}</title>
+  <desc>Escudo con horquillado de 1922 y año 1803 a la izquierda y leyenda UNIVERSIDAD DE ANTIOQUIA a la derecha${hasUnit ? ', con la dependencia ' + safeUnit + ' centrada en la parte inferior' : ''}.</desc>
   <style>
     .udea-fill { fill: ${color}; }
     .udea-subtext {
@@ -867,19 +911,22 @@ function initLogoStudio() {
     }
   </style>
   <g id="marca-udea-horizontal" class="udea-fill">
-    <!-- Emblema UdeA con Horquillado y Orla -->
-    <g transform="translate(-6, 6) scale(0.78)">
+    <!-- Escudo UdeA con Horquillado y Año 1803 -->
+    <g transform="translate(-45, -12) scale(1.41)">
       <path id="escudo-orla" fill-rule="evenodd" clip-rule="evenodd" d="${pShield}" />
+      <g transform="translate(0, -53.5)">
+        <path id="ano-1803" fill-rule="evenodd" clip-rule="evenodd" d="${pYear}" />
+      </g>
     </g>
 
-    <!-- Bloque Tipográfico Principal: UNIVERSIDAD DE ANTIOQUIA (grande) -->
-    <g transform="translate(125, -260) scale(1.72)">
+    <!-- Bloque Tipográfico Principal: UNIVERSIDAD DE ANTIOQUIA -->
+    <g transform="translate(158, -774) scale(4.55)">
       <path id="texto-universidad" fill-rule="evenodd" clip-rule="evenodd" d="${pMainText}" />
     </g>
 
     ${hasUnit ? `
-    <!-- Dependencia / Unidad Académica (Times Bold, centrada al 75% del bloque) -->
-    <text x="307" y="130" class="udea-subtext">${safeUnit}</text>
+    <!-- Dependencia / Unidad Académica (Times Bold, centrada inferiormente en el logosímbolo) -->
+    <text x="512" y="308" class="udea-subtext">${safeUnit}</text>
     ` : ''}
   </g>
 </svg>`;

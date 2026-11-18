@@ -38,12 +38,12 @@
   },
   "layouts": {
     "horizontal": {
-      "rule": "Uso preferente y OBLIGATORIO para unidades. Dependencia centrada abajo en el eje del bloque tipográfico.",
-      "viewBox": "0 0 490 150",
-      "shield": { "transform": "translate(-21.9, -2.4) scale(0.82)", "path": "escudo-emblema-horquillado" },
-      "wordmark": { "transform": "translate(110, -329.1) scale(1.95)", "path": "texto-universidad-de-antioquia" },
-      "year": null,
-      "unit": { "x": 307, "y": 134, "anchor": "middle", "font": "Times New Roman Bold", "width": "75% del bloque de marca (máx 250u)", "min": 12, "max": 27, "colorLightBg": "#35944B (normativo) o color del tema si es personalizado", "colorDarkBg": "#FFFFFF" }
+      "rule": "Uso preferente y OBLIGATORIO para unidades. Escudo con año 1803 a la izquierda, bloque UNIVERSIDAD DE ANTIOQUIA a la derecha y dependencia centrada en la parte inferior.",
+      "viewBox": "0 0 1024 330 (o 0 0 1024 260 sin dependencia)",
+      "shield": { "transform": "translate(-45, -12) scale(1.41)", "path": "escudo-emblema-horquillado" },
+      "year": { "transform": "translate(0, -53.5)", "path": "texto-ano-1803" },
+      "wordmark": { "transform": "translate(158, -774) scale(4.55)", "path": "texto-universidad-de-antioquia" },
+      "unit": { "x": 512, "y": 308, "anchor": "middle", "font": "Times New Roman Bold", "min": 24, "max": 54, "colorLightBg": "#35944B (normativo) o color del tema si es personalizado", "colorDarkBg": "#FFFFFF" }
     },
     "vertical": {
       "rule": "Uso solemne. PROHIBIDO colocar dependencias debajo.",
