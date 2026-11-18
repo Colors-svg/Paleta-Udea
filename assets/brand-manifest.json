@@ -53,8 +53,8 @@
     },
     "shield": {
       "rule": "Sello heráldico puro, sin leyendas. Año acercado al óvalo.",
-      "viewBox": "0 0 202 230",
-      "paths": ["escudo-emblema-horquillado", "texto-ano-1803 (translate(0,-26))"]
+      "viewBox": "0 0 202 163",
+      "paths": ["escudo-emblema-horquillado (translate(0,-7.17) scale(0.8794))", "texto-ano-1803 (translate(0,-51.47) scale(0.8794))"]
     },
     "simple": {
       "rule": "Marca simplificada UdeA (Roboto Slab Bold). Avatares y espacios reducidos, sin dependencias.",
