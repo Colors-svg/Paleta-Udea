@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sistema Cromático Institucional — Universidad de Antioquia (UdeA)</title>
   <meta name="description" content="Manual de especificación técnica de color, correspondencia Pantone PMS, fórmulas digitales sRGB, valores de impresión CMYK y tokens de diseño para la Universidad de Antioquia.">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261128_anexo4">
   <link rel="icon" type="image/svg+xml" href="assets/logo_universidad_de_antioquia.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,9 +53,13 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
           <span class="btn-label">03 · Tipografías</span>
         </a>
-        <a href="#export" class="btn btn-secondary" title="04 · Exportar tokens: copia la paleta en CSS, Tailwind, SCSS o JSON">
+        <a href="#plantillas" class="btn btn-secondary" title="04 · Plantillas de presentación (Anexo 4): diseña láminas 16:9 y exporta SVG/PNG">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          <span class="btn-label">04 · Plantillas (Anexo 4)</span>
+        </a>
+        <a href="#export" class="btn btn-secondary" title="05 · Exportar tokens: copia la paleta en CSS, Tailwind, SCSS o JSON">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-          <span class="btn-label">04 · Exportar tokens</span>
+          <span class="btn-label">05 · Exportar tokens</span>
         </a>
         <a href="Manual_Marca_Paleta_Institucional.figcraft" download class="btn btn-primary" title="Descargar archivo editable nativo para FigCraft">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -491,10 +495,190 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 4: EXPORTADOR DE TOKENS Y CÓDIGO -->
+    <!-- SECCIÓN: PLANTILLAS DE PRESENTACIÓN INSTITUCIONALES (ANEXO 4) -->
+    <section class="content-section" id="plantillas">
+      <div class="section-headline">
+        <div class="badge-tag" style="margin-bottom: 8px;">ANEXO 4 · PRESENTACIONES WIDESCREEN 16:9 · NORMATIVA OFICIAL</div>
+        <h3><span class="section-index">04</span>Plantillas para Presentaciones Institucionales (Anexo 4)</h3>
+        <p>Generador y exportador de láminas en formato panorámico 16:9 (1920×1080 px). Aplica automáticamente la tipografía corporativa <strong>Arial</strong> (para compatibilidad universal en PowerPoint, Google Slides y Keynote sin desconfiguraciones), las 3 variantes oficiales de marca, jerarquías de texto y los lineamientos de contraste accesible (Resolución MinTIC 1519 / WCAG 2.1).</p>
+      </div>
+
+      <div class="studio-layout slide-studio-layout">
+        <!-- Panel de Control Lateral -->
+        <aside class="studio-sidebar slide-sidebar">
+          
+          <!-- Control 1: Variante de Marca Oficial -->
+          <div class="studio-group">
+            <label class="studio-label">
+              <span>Variante de Marca Oficial</span>
+              <span class="studio-hint">Anexo 4 §A</span>
+            </label>
+            <div class="studio-segmented-control" id="slide-variant-control">
+              <button class="studio-seg-btn active" data-variant="horizontal" title="Escudo con año 1803 y UNIVERSIDAD DE ANTIOQUIA a la derecha">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18" rx="1"></rect><path d="M14 6h7M14 12h7M14 18h4"></path></svg>
+                Logosímbolo
+              </button>
+              <button class="studio-seg-btn" data-variant="wordmark" title="Exclusivamente inscripción tipográfica UNIVERSIDAD DE ANTIOQUIA">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+                Logotipo
+              </button>
+              <button class="studio-seg-btn" data-variant="simple" title="Marca simplificada UdeA (Roboto Slab)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"></rect><path d="M9 9v4.5a3 3 0 0 0 6 0V9"></path></svg>
+                UdeA
+              </button>
+            </div>
+          </div>
+
+          <!-- Control 2: Tipo de Lámina -->
+          <div class="studio-group">
+            <label class="studio-label">
+              <span>Tipo de Lámina</span>
+              <span class="studio-hint">Estructura funcional</span>
+            </label>
+            <div class="studio-segmented-control" id="slide-type-control">
+              <button class="studio-seg-btn active" data-type="cover">Portada</button>
+              <button class="studio-seg-btn" data-type="content">Contenido</button>
+              <button class="studio-seg-btn" data-type="closing">Cierre</button>
+            </div>
+          </div>
+
+          <!-- Control 3: Contraste y Esquema Cromático -->
+          <div class="studio-group">
+            <label class="studio-label">
+              <span>Contraste & Esquema de Color</span>
+              <span class="studio-hint">Anexo 4 §C · MinTIC 1519</span>
+            </label>
+            <div class="studio-segmented-control" id="slide-theme-control">
+              <button class="studio-seg-btn active" data-theme="dark">
+                <span class="theme-dot" style="background:#026937; border: 1px solid #ffffff;"></span>
+                Verde Institucional
+              </button>
+              <button class="studio-seg-btn" data-theme="light">
+                <span class="theme-dot" style="background:#FFFFFF; border: 1px solid #CBD5E1;"></span>
+                Blanco Limpio
+              </button>
+            </div>
+          </div>
+
+          <!-- Control 4: Textos Dinámicos en Tiempo Real -->
+          <div class="studio-group">
+            <label class="studio-label" for="slide-input-title">
+              <span>Título de la Diapositiva</span>
+              <span class="studio-hint">Arial Bold (28–36 pt)</span>
+            </label>
+            <input type="text" id="slide-input-title" class="studio-input" value="Rendición de Cuentas e Informe de Gestión" maxlength="110">
+          </div>
+
+          <div class="studio-group">
+            <label class="studio-label" for="slide-unit-select">
+              <span>Subtítulo / Dependencia o Facultad</span>
+              <span class="studio-hint">Arial Regular (14–18 pt)</span>
+            </label>
+            <select id="slide-unit-select" class="studio-select">
+              <option value="Vicerrectoría de Investigación">Vicerrectoría de Investigación</option>
+              <option value="Facultad de Ingeniería">Facultad de Ingeniería</option>
+              <option value="Facultad de Medicina">Facultad de Medicina</option>
+              <option value="Facultad de Ciencias Exactas y Naturales">Facultad de Ciencias Exactas y Naturales</option>
+              <option value="Facultad de Ciencias Económicas">Facultad de Ciencias Económicas</option>
+              <option value="Facultad de Derecho y Ciencias Políticas">Facultad de Derecho y Ciencias Políticas</option>
+              <option value="Facultad de Educación">Facultad de Educación</option>
+              <option value="Facultad de Comunicaciones y Filología">Facultad de Comunicaciones y Filología</option>
+              <option value="Facultad de Ciencias Sociales y Humanas">Facultad de Ciencias Sociales y Humanas</option>
+              <option value="Facultad de Artes">Facultad de Artes</option>
+              <option value="Facultad de Ciencias Agrarias">Facultad de Ciencias Agrarias</option>
+              <option value="Facultad de Odontología">Facultad de Odontología</option>
+              <option value="Facultad de Enfermería">Facultad de Enfermería</option>
+              <option value="Facultad Nacional de Salud Pública">Facultad Nacional de Salud Pública</option>
+              <option value="Escuela de Idiomas">Escuela de Idiomas</option>
+              <option value="Escuela Interamericana de Bibliotecología">Escuela Interamericana de Bibliotecología</option>
+              <option value="Escuela de Nutrición y Dietética">Escuela de Nutrición y Dietética</option>
+              <option value="Comité de Investigaciones · CIC">Comité de Investigaciones · CIC</option>
+              <option value="custom">✏️ Escribir texto personalizado...</option>
+              <option value="none">Sin dependencia</option>
+            </select>
+            <div id="slide-custom-unit-wrapper" style="display: none; margin-top: 8px;">
+              <input type="text" id="slide-custom-unit-text" class="studio-input" placeholder="Nombre de la unidad o subtítulo" value="Vicerrectoría de Investigación" maxlength="70">
+            </div>
+          </div>
+
+          <div class="studio-group" id="slide-group-presenter">
+            <div class="slide-fields-row">
+              <div style="flex: 1;">
+                <label class="studio-label" for="slide-input-presenter">
+                  <span>Expositor / Responsable</span>
+                </label>
+                <input type="text" id="slide-input-presenter" class="studio-input" value="Equipo de Dirección Institucional" maxlength="50">
+              </div>
+              <div style="flex: 1;">
+                <label class="studio-label" for="slide-input-date">
+                  <span>Fecha / Convocatoria</span>
+                </label>
+                <input type="text" id="slide-input-date" class="studio-input" value="Medellín · 2026" maxlength="40">
+              </div>
+            </div>
+          </div>
+
+          <!-- Campos específicos para diapositiva de Contenido -->
+          <div class="studio-group" id="slide-group-body" style="display: none;">
+            <label class="studio-label" for="slide-input-body">
+              <span>Puntos Clave / Cuerpo (Lámina Contenido)</span>
+              <span class="studio-hint">Un punto por línea (Arial 12–16 pt)</span>
+            </label>
+            <textarea id="slide-input-body" class="studio-input" rows="4" style="resize: vertical; font-family: Arial, sans-serif; font-size: 13px;">• Consolidación del Sistema Universitario de Investigación y laboratorios de alta tecnología.
+• Implementación de la política institucional de Ciencia Abierta con impacto social y territorial.
+• Fortalecimiento de semilleros y estímulos para jóvenes investigadores en todas las sedes y seccionales.
+• Eficiencia y sostenibilidad en la gestión y ejecución de recursos institucionales.</textarea>
+          </div>
+
+          <!-- Acciones de Exportación -->
+          <div class="studio-group studio-actions-group">
+            <label class="studio-label">Exportación Lista para Presentaciones</label>
+            <div class="studio-btn-stack">
+              <button id="btn-slide-export-svg" class="btn btn-primary studio-export-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Descargar Diapositiva SVG (16:9)
+              </button>
+              <button id="btn-slide-export-png" class="btn btn-secondary studio-export-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                Descargar Fondo PNG (FullHD 1920×1080)
+              </button>
+              <button id="btn-slide-copy-svg" class="btn btn-secondary studio-export-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Copiar Marcado SVG 16:9
+              </button>
+            </div>
+            <p class="studio-note" style="margin-top: 10px;">Compatible con <strong>PowerPoint</strong> (Insertar &gt; Imágenes), <strong>Google Slides</strong> (Fondo &gt; Elegir imagen), <strong>Keynote</strong>, <strong>Illustrator</strong> y <strong>Figma</strong>.</p>
+          </div>
+
+        </aside>
+
+        <!-- Canvas de Previsualización en Vivo Widescreen 16:9 -->
+        <main class="studio-stage-wrapper slide-stage-wrapper">
+          <div class="studio-stage-toolbar">
+            <div class="studio-stage-meta">
+              <span class="studio-status-dot"></span>
+              <span id="slide-stage-meta-label">Widescreen 16:9 · Formato Oficial FullHD 1920×1080 px · Fuente Arial</span>
+            </div>
+            <div class="slide-aspect-tag">16:9 PANORÁMICO</div>
+          </div>
+
+          <div class="slide-viewport">
+            <div class="slide-canvas-wrapper" id="slide-canvas-container">
+              <!-- SVG de la diapositiva se inyecta dinámicamente aquí -->
+            </div>
+          </div>
+
+          <div class="studio-footer-hint">
+            <span>Anexo 4 del Manual de Identidad Visual · Tipografía universal Arial · Estandarización institucional UdeA</span>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: EXPORTADOR DE TOKENS Y CÓDIGO -->
     <section class="content-section" id="export">
       <div class="section-headline">
-        <h3><span class="section-index">04</span>Exportador de Tokens y Configuración para Desarrolladores</h3>
+        <h3><span class="section-index">05</span>Exportador de Tokens y Configuración para Desarrolladores</h3>
         <p>Copia y pega la paleta completa en tu flujo de trabajo de Frontend (CSS, Tailwind CSS, SCSS o W3C Design Tokens).</p>
       </div>
 
@@ -540,7 +724,7 @@
     <span id="toast-text">Copiado al portapapeles</span>
   </div>
 
-  <script src="assets/udea-paths.js?v=20261118_v2" defer></script>
-  <script src="app.js?v=20261118_v2" defer></script>
+  <script src="assets/udea-paths.js?v=20261128_anexo4" defer></script>
+  <script src="app.js?v=20261128_anexo4" defer></script>
 </body>
 </html>

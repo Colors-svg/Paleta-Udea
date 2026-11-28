@@ -154,6 +154,20 @@ const PALETTE_DATA = {
   ]
 };
 
+// Función de utilidad para escape seguro de XML/SVG
+function escapeXml(unsafe) {
+  return String(unsafe ?? '').replace(/[<>&'"]/g, c => {
+    switch (c) {
+      case '<': return '&lt;';
+      case '>': return '&gt;';
+      case '&': return '&amp;';
+      case '\'': return '&apos;';
+      case '"': return '&quot;';
+      default: return c;
+    }
+  });
+}
+
 // Estado reactivo
 let currentFilter = 'all';
 let currentSearch = '';
@@ -170,6 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupExporter();
   setupTypeLab();
   initLogoStudio();
+  initSlideStudio();
 });
 
 // Renderizar tarjetas de color
@@ -1102,3 +1117,416 @@ function initLogoStudio() {
     });
   }
 }
+
+/* ==========================================================================
+   MÓDULO: PLANTILLAS PARA PRESENTACIONES INSTITUCIONALES (ANEXO 4)
+   ========================================================================== */
+function initSlideStudio() {
+  const container = document.getElementById('slide-canvas-container');
+  if (!container) return;
+
+  const slideState = {
+    variant: 'horizontal', // 'horizontal' | 'wordmark' | 'simple'
+    type: 'cover',         // 'cover' | 'content' | 'closing'
+    theme: 'dark',         // 'dark' | 'light'
+    title: 'Rendición de Cuentas e Informe de Gestión',
+    unitText: 'Vicerrectoría de Investigación',
+    presenter: 'Equipo de Dirección Institucional',
+    date: 'Medellín · 2026',
+    bodyText: '• Consolidación del Sistema Universitario de Investigación y laboratorios de alta tecnología.\n• Implementación de la política institucional de Ciencia Abierta con impacto social y territorial.\n• Fortalecimiento de semilleros y estímulos para jóvenes investigadores en todas las sedes y seccionales.\n• Eficiencia y sostenibilidad en la gestión y ejecución de recursos institucionales.'
+  };
+
+  function wrapSvgLines(text, maxChars, x, dy) {
+    const words = String(text || '').trim().split(/\s+/);
+    if (!words.length || !words[0]) return '';
+    const lines = [];
+    let current = words[0];
+    for (let i = 1; i < words.length; i++) {
+      if ((current + ' ' + words[i]).length <= maxChars) {
+        current += ' ' + words[i];
+      } else {
+        lines.push(current);
+        current = words[i];
+      }
+    }
+    lines.push(current);
+    return lines.map((line, idx) => {
+      const d = idx === 0 ? '0' : dy;
+      return `<tspan x="${x}" dy="${d}">${escapeXml(line)}</tspan>`;
+    }).join('');
+  }
+
+  function getSlideLogo(variant, color, x, y, targetWidth) {
+    if (!window.UDEA_PATHS) return '';
+    const pShield = window.UDEA_PATHS['escudo-emblema-horquillado'];
+    const pYear = window.UDEA_PATHS['texto-ano-1803'];
+    const pMainText = window.UDEA_PATHS['texto-universidad-de-antioquia'];
+    const pSimple = window.UDEA_PATHS['marca-udea-simplificada'];
+
+    if (variant === 'horizontal') {
+      const s = targetWidth / 1024;
+      return `<g transform="translate(${x}, ${y}) scale(${s})" fill="${color}">
+        <g transform="translate(-45, -12) scale(1.41)">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="${pShield}" />
+          <g transform="translate(0, -53.5)">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="${pYear}" />
+          </g>
+        </g>
+        <g transform="translate(158, -774) scale(4.55)">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="${pMainText}" />
+        </g>
+      </g>`;
+    } else if (variant === 'wordmark') {
+      const s = targetWidth / 171.5;
+      return `<g transform="translate(${x}, ${y}) scale(${s}) translate(-15.2, -179.0)" fill="${color}">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="${pMainText}" />
+      </g>`;
+    } else if (variant === 'simple') {
+      const s = targetWidth / 314;
+      return `<g transform="translate(${x}, ${y}) scale(${s}) translate(0, -28)" fill="${color}">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="${pSimple}" />
+      </g>`;
+    }
+    return '';
+  }
+
+  function generateSlideSVG() {
+    const isDark = slideState.theme === 'dark';
+    const isCover = slideState.type === 'cover';
+    const isContent = slideState.type === 'content';
+    const isClosing = slideState.type === 'closing';
+
+    const logoColor = isDark ? '#FFFFFF' : '#026937';
+    const textPrimary = isDark ? '#FFFFFF' : '#0F172A';
+    const textSecondary = isDark ? '#E2E8F0' : '#475569';
+    const textAccent = isDark ? '#A7D4B6' : '#35944B';
+    const borderAccent = isDark ? '#35944B' : '#026937';
+    const goldAccent = '#F9A12C';
+    const safeTitle = escapeXml(slideState.title);
+    const safeUnit = escapeXml(slideState.unitText);
+    const safePresenter = escapeXml(slideState.presenter);
+    const safeDate = escapeXml(slideState.date);
+
+    let backgroundMarkup = '';
+    if (isDark) {
+      backgroundMarkup = `<defs>
+    <linearGradient id="slideBgDarkGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#014D28" />
+      <stop offset="100%" stop-color="#026937" />
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#slideBgDarkGrad)" />
+  <!-- Acentos decorativos de base -->
+  <rect x="0" y="1066" width="1280" height="14" fill="${borderAccent}" />
+  <rect x="1280" y="1066" width="640" height="14" fill="${goldAccent}" />`;
+    } else {
+      backgroundMarkup = `<rect width="1920" height="1080" fill="#FFFFFF" />
+  <!-- Franja vertical izquierda institucional -->
+  <rect x="0" y="0" width="16" height="1080" fill="#026937" />
+  <!-- Acentos inferiores -->
+  <rect x="16" y="1066" width="1264" height="14" fill="#026937" />
+  <rect x="1280" y="1066" width="640" height="14" fill="${goldAccent}" />`;
+    }
+
+    let slideContentMarkup = '';
+
+    if (isCover) {
+      // 1. LÁMINA DE PORTADA
+      const logoW = slideState.variant === 'horizontal' ? 520 : (slideState.variant === 'wordmark' ? 420 : 220);
+      const logoSvg = getSlideLogo(slideState.variant, logoColor, 120, 100, logoW);
+      const eyebrowText = safeUnit ? `UNIVERSIDAD DE ANTIOQUIA · ${safeUnit.toUpperCase()}` : 'UNIVERSIDAD DE ANTIOQUIA';
+
+      slideContentMarkup = `
+  <!-- Logo de Portada -->
+  ${logoSvg}
+
+  <!-- Categoría / Dependencia institucional (Arial Regular 16-18 pt) -->
+  <text x="120" y="375" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2" fill="${textAccent}">${eyebrowText}</text>
+
+  <!-- Título Principal de la Presentación (Arial Bold 28-36 pt) -->
+  <text x="120" y="460" font-family="Arial, sans-serif" font-size="52" font-weight="700" fill="${textPrimary}">
+    ${wrapSvgLines(slideState.title, 42, 120, '64px')}
+  </text>
+
+  <!-- Línea de Acento Dorado Oficial UdeA -->
+  <rect x="120" y="620" width="140" height="5" rx="2.5" fill="${goldAccent}" />
+
+  <!-- Bloque Inferior: Expositor y Fecha -->
+  <g transform="translate(120, 880)">
+    <!-- Columna Expositor -->
+    <text x="0" y="0" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5" fill="${textAccent}">EXPOSITOR / RESPONSABLE</text>
+    <text x="0" y="32" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="${textPrimary}">${safePresenter || 'Equipo Institucional'}</text>
+
+    <!-- Columna Fecha / Convocatoria -->
+    <text x="700" y="0" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5" fill="${textAccent}">FECHA / CONVOCATORIA</text>
+    <text x="700" y="32" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="${textPrimary}">${safeDate || 'Medellín · 2026'}</text>
+  </g>
+
+  <!-- Pie Institucional Oficial (MinTIC 1519) -->
+  <text x="120" y="1035" font-family="Arial, sans-serif" font-size="14" fill="${isDark ? '#CBD5E1' : '#64748B'}">Universidad de Antioquia · Institución de educación superior sujeta a inspección y vigilancia por el Ministerio de Educación Nacional</text>
+  `;
+    } else if (isContent) {
+      // 2. LÁMINA DE CONTENIDO INTERNO
+      const logoW = slideState.variant === 'horizontal' ? 320 : (slideState.variant === 'wordmark' ? 260 : 150);
+      const logoSvg = getSlideLogo(slideState.variant, logoColor, 1480, 55, logoW);
+
+      // Procesar viñetas / bullets
+      const rawLines = String(slideState.bodyText || '').split('\n').map(l => l.trim()).filter(l => l.length > 0);
+      let bulletsMarkup = '';
+      let curY = 270;
+
+      rawLines.forEach((lineText) => {
+        const cleanText = lineText.replace(/^[•\-\*]\s*/, '');
+        bulletsMarkup += `
+    <g transform="translate(120, ${curY})">
+      <!-- Icono de Viñeta Institucional -->
+      <circle cx="14" cy="-8" r="9" fill="${borderAccent}" />
+      <circle cx="14" cy="-8" r="4" fill="${goldAccent}" />
+      <!-- Texto de la viñeta (Arial Regular 12-16 pt) -->
+      <text x="44" y="0" font-family="Arial, sans-serif" font-size="26" fill="${isDark ? '#FFFFFF' : '#1E293B'}">
+        ${wrapSvgLines(cleanText, 74, 164, '38px')}
+      </text>
+    </g>`;
+        curY += 120;
+      });
+
+      slideContentMarkup = `
+  <!-- Encabezado de Diapositiva -->
+  <g id="slide-header">
+    <text x="120" y="75" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.5" fill="${textAccent}">${safeUnit ? safeUnit.toUpperCase() : 'UNIVERSIDAD DE ANTIOQUIA'}</text>
+    <text x="120" y="135" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="${textPrimary}">${safeTitle}</text>
+    ${logoSvg}
+    <!-- Línea separadora de encabezado -->
+    <line x1="120" y1="180" x2="1800" y2="180" stroke="${isDark ? borderAccent : '#E2E8F0'}" stroke-width="2" />
+    <line x1="120" y1="180" x2="380" y2="180" stroke="${goldAccent}" stroke-width="3" />
+  </g>
+
+  <!-- Área de Contenido Principal -->
+  <g id="slide-body">
+    ${bulletsMarkup}
+  </g>
+
+  <!-- Barra de Pie de Diapositiva -->
+  <g id="slide-footer">
+    <line x1="120" y1="990" x2="1800" y2="990" stroke="${isDark ? '#1B5E39' : '#E2E8F0'}" stroke-width="1.5" />
+    <text x="120" y="1035" font-family="Arial, sans-serif" font-size="16" fill="${isDark ? '#CBD5E1' : '#64748B'}">Universidad de Antioquia · ${safeUnit || 'Alma Máter'}</text>
+    <text x="960" y="1035" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" fill="${textAccent}">Acreditación Institucional de Alta Calidad · MinEducación</text>
+    <text x="1800" y="1035" font-family="Arial, sans-serif" font-size="16" text-anchor="end" fill="${isDark ? '#CBD5E1' : '#64748B'}">${safeDate || '2026'}</text>
+  </g>
+  `;
+    } else if (isClosing) {
+      // 3. LÁMINA DE CIERRE
+      const logoW = slideState.variant === 'horizontal' ? 540 : (slideState.variant === 'wordmark' ? 440 : 250);
+      const logoSvg = getSlideLogo(slideState.variant, logoColor, 120, 100, logoW);
+
+      slideContentMarkup = `
+  <!-- Logo de Cierre -->
+  ${logoSvg}
+
+  <!-- Lema / Identificador -->
+  <text x="120" y="375" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2" fill="${textAccent}">UNIVERSIDAD DE ANTIOQUIA · DESDE 1803</text>
+
+  <!-- Mensaje de Cierre / Titular Principal -->
+  <text x="120" y="470" font-family="Arial, sans-serif" font-size="64" font-weight="700" fill="${textPrimary}">¡Muchas Gracias!</text>
+  
+  <text x="120" y="540" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="${textSecondary}">Ciencia, Cultura y Transformación Social al Servicio de la Sociedad</text>
+
+  <!-- Línea de Acento Dorado -->
+  <rect x="120" y="595" width="140" height="5" rx="2.5" fill="${goldAccent}" />
+
+  <!-- Bloque de Contacto Institucional -->
+  <g transform="translate(120, 720)">
+    <text x="0" y="0" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="${textPrimary}">www.udea.edu.co</text>
+    <text x="0" y="42" font-family="Arial, sans-serif" font-size="22" fill="${textSecondary}">Calle 67 N° 53 - 108 · Ciudad Universitaria · Medellín, Colombia</text>
+    <text x="0" y="80" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="${textAccent}">${safeUnit || 'Universidad de Antioquia'}${safePresenter ? ' · ' + safePresenter : ''}</text>
+  </g>
+
+  <!-- Pie de Página Institucional -->
+  <text x="120" y="1035" font-family="Arial, sans-serif" font-size="14" fill="${isDark ? '#CBD5E1' : '#64748B'}">Universidad de Antioquia · Institución de educación superior sujeta a inspección y vigilancia por el Ministerio de Educación Nacional</text>
+  `;
+    }
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Plantilla de Diapositiva UdeA — ${safeTitle}</title>
+  <desc>Plantilla oficial según el Anexo 4 del Manual de Identidad Visual de la Universidad de Antioquia (Formato Widescreen 16:9, tipografía Arial).</desc>
+  ${backgroundMarkup}
+  ${slideContentMarkup}
+</svg>`;
+  }
+
+  function renderSlideSVG() {
+    const svgCode = generateSlideSVG();
+    container.innerHTML = svgCode;
+    const metaLabel = document.getElementById('slide-stage-meta-label');
+    if (metaLabel) {
+      const typeNames = { cover: 'Portada', content: 'Contenido', closing: 'Cierre' };
+      const themeNames = { dark: 'Verde Institucional', light: 'Blanco Limpio' };
+      metaLabel.textContent = `Widescreen 16:9 · Lámina de ${typeNames[slideState.type]} · Tema ${themeNames[slideState.theme]} · Fuente Arial`;
+    }
+  }
+
+  // Escuchar controles de variante
+  const variantBtns = document.querySelectorAll('#slide-variant-control .studio-seg-btn');
+  variantBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      variantBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      slideState.variant = btn.dataset.variant;
+      renderSlideSVG();
+    });
+  });
+
+  // Escuchar controles de tipo de lámina
+  const typeBtns = document.querySelectorAll('#slide-type-control .studio-seg-btn');
+  const bodyGroup = document.getElementById('slide-group-body');
+  typeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      typeBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      slideState.type = btn.dataset.type;
+      if (bodyGroup) {
+        bodyGroup.style.display = slideState.type === 'content' ? 'flex' : 'none';
+      }
+      renderSlideSVG();
+    });
+  });
+
+  // Escuchar controles de tema
+  const themeBtns = document.querySelectorAll('#slide-theme-control .studio-seg-btn');
+  themeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      themeBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      slideState.theme = btn.dataset.theme;
+      renderSlideSVG();
+    });
+  });
+
+  // Inputs dinámicos
+  const titleInput = document.getElementById('slide-input-title');
+  if (titleInput) {
+    titleInput.addEventListener('input', e => {
+      slideState.title = e.target.value;
+      renderSlideSVG();
+    });
+  }
+
+  const unitSelect = document.getElementById('slide-unit-select');
+  const customUnitWrapper = document.getElementById('slide-custom-unit-wrapper');
+  const customUnitInput = document.getElementById('slide-custom-unit-text');
+
+  if (unitSelect) {
+    unitSelect.addEventListener('change', e => {
+      const val = e.target.value;
+      if (val === 'custom') {
+        if (customUnitWrapper) customUnitWrapper.style.display = 'block';
+        slideState.unitText = customUnitInput ? customUnitInput.value : '';
+      } else if (val === 'none') {
+        if (customUnitWrapper) customUnitWrapper.style.display = 'none';
+        slideState.unitText = '';
+      } else {
+        if (customUnitWrapper) customUnitWrapper.style.display = 'none';
+        slideState.unitText = val;
+      }
+      renderSlideSVG();
+    });
+  }
+
+  if (customUnitInput) {
+    customUnitInput.addEventListener('input', e => {
+      slideState.unitText = e.target.value;
+      renderSlideSVG();
+    });
+  }
+
+  const presenterInput = document.getElementById('slide-input-presenter');
+  if (presenterInput) {
+    presenterInput.addEventListener('input', e => {
+      slideState.presenter = e.target.value;
+      renderSlideSVG();
+    });
+  }
+
+  const dateInput = document.getElementById('slide-input-date');
+  if (dateInput) {
+    dateInput.addEventListener('input', e => {
+      slideState.date = e.target.value;
+      renderSlideSVG();
+    });
+  }
+
+  const bodyInput = document.getElementById('slide-input-body');
+  if (bodyInput) {
+    bodyInput.addEventListener('input', e => {
+      slideState.bodyText = e.target.value;
+      renderSlideSVG();
+    });
+  }
+
+  // Exportaciones
+  const btnExportSVG = document.getElementById('btn-slide-export-svg');
+  if (btnExportSVG) {
+    btnExportSVG.addEventListener('click', () => {
+      const svgData = generateSlideSVG();
+      const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.download = `diapositiva_udea_${slideState.type}_${slideState.variant}_16x9.svg`;
+      link.href = url;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Diapositiva SVG 16:9 descargada');
+    });
+  }
+
+  const btnCopySVG = document.getElementById('btn-slide-copy-svg');
+  if (btnCopySVG) {
+    btnCopySVG.addEventListener('click', () => {
+      const svgData = generateSlideSVG();
+      copyToClipboard(svgData);
+      showToast('Código SVG de la diapositiva copiado al portapapeles');
+    });
+  }
+
+  const btnExportPNG = document.getElementById('btn-slide-export-png');
+  if (btnExportPNG) {
+    btnExportPNG.addEventListener('click', () => {
+      showToast('Generando diapositiva FullHD 1920×1080...');
+      const svgString = generateSlideSVG();
+      const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+      const blobURL = window.URL.createObjectURL(svgBlob);
+      const image = new Image();
+
+      image.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1920;
+        canvas.height = 1080;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(image, 0, 0, 1920, 1080);
+
+        canvas.toBlob(blob => {
+          if (!blob) { showToast('No se pudo generar el PNG'); return; }
+          const pngUrl = window.URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.download = `diapositiva_udea_${slideState.type}_${slideState.variant}_fullhd.png`;
+          link.href = pngUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => window.URL.revokeObjectURL(pngUrl), 4000);
+          showToast('Fondo de diapositiva PNG FullHD descargado');
+        }, 'image/png');
+
+        window.URL.revokeObjectURL(blobURL);
+      };
+
+      image.src = blobURL;
+    });
+  }
+
+  // Render inicial
+  renderSlideSVG();
+}
+

@@ -17,8 +17,8 @@
 - `Paleta-Udea/assets/udea-paths.js` — mismos trazos como strings en `window.UDEA_PATHS`
   (renders programáticos sin cargar el SVG).
 - `Paleta-Udea/index.html#logo-studio` — estudio interactivo que genera las 3 composiciones oficiales.
-
 - `Paleta-Udea/index.html#tipografia` — especímenes oficiales y laboratorio de tamaños.
+- `Paleta-Udea/index.html#plantillas` — diseñador y exportador de diapositivas 16:9 (Anexo 4).
 
 ## Reglas críticas (no negociables)
 

@@ -57,3 +57,4 @@
 3. **Sobre fondos oscuros**, el logotipo/logosímbolo debe ir siempre en blanco puro (`#FFFFFF`).
 4. **El escudo solo admite 3 colores**: `#026937` (fondos claros), `#FFFFFF` (fondos oscuros) y `#0F172A` (monotinta). Prohibidos otros colores, degradados y combinaciones.
 5. **No inventar sub-marcas** ni alterar los elementos heráldicos internos (ancla, cinta Medellín, blandones).
+6. **Diapositivas y Presentaciones (Anexo 4)**: Relación de aspecto **16:9 panorámico**. Tipografía corporativa obligatoria para diapositivas: **Arial** (garantiza compatibilidad multiplataforma universal sin desconfiguración). Las 3 variantes oficiales son: *Logosímbolo Horizontal*, *Logotipo Tipográfico* y *Simplificado UdeA*. Fondos oscuros de impacto en `#026937` con logo blanco; diapositivas de contenido claras en `#FFFFFF`/`#F8FAFC` con logo institucional `#026937`.

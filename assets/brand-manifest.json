@@ -69,7 +69,16 @@
     "horizontal_con_dependencia": "Estudio #logo-studio (exporta SVG/PNG)",
     "sello_emblema": "assets/logo_universidad_de_antioquia.svg",
     "negativo_monotinta": "mismo nombre con sufijos -blanco y -negro",
-    "tipografia_lab": "index.html#tipografia"
+    "tipografia_lab": "index.html#tipografia",
+    "plantillas_presentacion_anexo4": "index.html#plantillas (Canvas 16:9, tipografía Arial, 3 variantes)"
+  },
+  "presentationTemplates": {
+    "norm": "Anexo 4 del Manual de Identidad Visual",
+    "aspectRatio": "16:9 (1920x1080 px)",
+    "fontPrimary": "Arial (Regular, Bold, Italic) por compatibilidad multiplataforma",
+    "variants": ["horizontal", "wordmark", "simple"],
+    "slides": ["cover", "content", "closing"],
+    "themes": ["dark (Verde #026937)", "light (Blanco #FFFFFF / #F8FAFC)"]
   },
   "deprecated": [
     { "file": "assets/img/udea-simbolo-simplificado.svg", "reason": "No es vector oficial: era solo texto vivo dependiente de la fuente. Usar assets/logo-udea-simplificado.svg.", "removed": "2026-11-12" },

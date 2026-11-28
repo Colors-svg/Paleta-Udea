@@ -109,3 +109,51 @@ La Universidad cuenta con 4 aplicaciones normadas:
   `tokens.json`.
 - **Estudio y Personalizador Web Interactivo**:  
   Disponible en `index.html#logo-studio` y publicado en [https://colors-svg.github.io/Paleta-Udea/](https://colors-svg.github.io/Paleta-Udea/). Genera las 3 composiciones con la norma ya aplicada: dependencia solo en horizontal (Times New Roman Bold `#35944B`), nunca en vertical, y escudo restringido a `#026937` / `#FFFFFF` / `#0F172A`.
+
+---
+
+## 7. Anexo 4: Plantillas para Presentaciones Institucionales (Widescreen 16:9)
+
+> **Marco de Referencia Normativo**:  
+> El Anexo 4 unifica la comunicación visual en diapositivas para congresos, cátedras, rendición de cuentas, defensas de grado y eventos institucionales. Se articula con las directrices de accesibilidad digital de la **Resolución MinTIC 1519 de 2020** y el estándar internacional **WCAG 2.1 (Nivel AA y AAA)**.
+
+### A. Las 3 Variantes Oficiales de Plantillas
+
+1. **Plantilla con Logosímbolo Horizontal (Oficial / Preferente)**:
+   - **Composición**: Escudo oficial con orla y horquillado de 1922 + año fundacional "1803" + la leyenda `UNIVERSIDAD DE ANTIOQUIA` a dos líneas a la derecha. Admite el nombre de la facultad o dependencia centrado en la parte inferior en Times New Roman Bold (#35944B / blanco en fondos oscuros).
+   - **Uso**: Presentaciones formales, rendición de cuentas, claustros, eventos institucionales, congresos internacionales, posgrados y dependencias académico-administrativas.
+2. **Plantilla con Logotipo Tipográfico**:
+   - **Composición**: Exclusivamente la inscripción tipográfica `UNIVERSIDAD DE ANTIOQUIA` en mayúsculas sostenidas.
+   - **Uso**: Escenarios donde el escudo pierde nitidez por reducción extrema de escala, en transmisiones de baja resolución, o en proyectos de co-branding y alianzas interinstitucionales con múltiples logotipos.
+3. **Plantilla con Logotipo Simplificado (`UdeA`)**:
+   - **Composición**: Marca simplificada `UdeA` construida en tipografía **Roboto Slab 700 / Bold** ("U" y "A" mayúsculas, "de" minúscula).
+   - **Uso**: Presentaciones dinámicas, semanas de inducción estudiantil, proyectos de bienestar universitario, extensión comunitaria, comunicación digital y redes sociales.
+
+### B. Directrices Tipográficas
+
+- **Tipografía Primaria Obligatoria para Diapositivas**: **Arial** (Regular, Bold, Italic).
+- **Criterio Normativo de Estandarización**:  
+  Se estipula **Arial** por tratarse de una fuente de sistema universal con disponibilidad garantizada de forma nativa en cualquier sistema operativo (Windows, macOS, Linux, Android, iOS) y plataforma de diapositivas (Microsoft PowerPoint, Google Slides, Apple Keynote, LibreOffice Impress). Esto erradica desconfiguraciones, saltos de línea involuntarios o sustituciones de fuente al compartir presentaciones entre profesores, dependencias o proyectores de auditorios.
+- **Jerarquía y Escala de Texto Recomendada (para formato 16:9 / 1920×1080 px)**:
+  - **Títulos de portada**: `28 – 36 pt` (Bold / ~54–64 px en canvas FullHD).
+  - **Títulos de diapositivas internas**: `22 – 26 pt` (Bold / ~40–48 px).
+  - **Subtítulos / Unidades académicas**: `14 – 18 pt` (Regular / ~26–32 px).
+  - **Cuerpo de texto / Puntos clave**: `12 – 16 pt` (Regular / interlineado `1.3 – 1.4` / ~22–28 px).
+  - **Pie de página institucional**: `9 – 10 pt` (~16–18 px).
+
+### C. Color, Contraste y Formato Widescreen (16:9)
+
+- **Relación de Aspecto**: **16:9 panorámico** (Resolución de referencia de diseño: `1920 × 1080 px`).
+- **Diapositivas Claras (Contenido estándar y lectura prolongada)**:
+  - Fondo: Blanco puro (`#FFFFFF`) o Gris Pálido (`#F8FAFC`).
+  - Textos principales: Neutro Grafito Oscuro (`#0F172A` o `#1E293B`) garantizando contraste superior a `7:1` (AAA).
+  - Acentos institucionales: Verde UdeA Primario (`#026937`) y Verde Follaje Secundario (`#35944B`).
+  - Logosímbolo: En Verde Institucional (`#026937`).
+- **Diapositivas Oscuras (Portada de impacto y lámina de cierre)**:
+  - Fondo: Verde Bosque Institucional (`#026937`) o gradiente sobrio de profundidad (`#014d28` a `#026937`).
+  - Textos: Blanco puro (`#FFFFFF`).
+  - Logosímbolo: Versión en negativo blanco puro (`#FFFFFF`).
+- **Cumplimiento de Accesibilidad**:
+  - Todo texto sobre fondo oscuro debe mantener un ratio de contraste mínimo de `4.5:1` para texto normal y `3:1` para titulares grandes (WCAG 2.1 AA).
+  - En gráficos y diagramas, acompañar los códigos cromáticos con etiquetas textuales o iconos para usuarios daltónicos.
+
