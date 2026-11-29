@@ -908,6 +908,9 @@ function initLogoStudio() {
     const pYear = window.UDEA_PATHS['texto-ano-1803'];
     const pSimple = window.UDEA_PATHS['marca-udea-simplificada'];
     const color = studioState.logoColor;
+    const bg = studioState.bgColor;
+    const hasBg = bg && bg !== 'transparent';
+    const bgRect = hasBg ? `\n  <rect width="100%" height="100%" fill="${bg}" />` : '';
     const unit = studioState.unitText;
     const layout = studioState.layout;
     const hasTM = !!studioState.includeTrademark;
@@ -935,19 +938,19 @@ function initLogoStudio() {
       text-anchor: middle;
       fill: ${sub};
     }
-  </style>
-  <g id="marca-udea-horizontal" class="udea-fill">
+  </style>${bgRect}
+  <g id="marca-udea-horizontal" class="udea-fill" fill="${color}">
     <!-- Escudo UdeA con Horquillado y Año 1803 -->
     <g transform="translate(-45, -12) scale(1.41)">
-      <path id="escudo-orla" fill-rule="evenodd" clip-rule="evenodd" d="${pShield}" />
+      <path id="escudo-orla" fill="${color}" fill-rule="evenodd" clip-rule="evenodd" d="${pShield}" />
       <g transform="translate(0, -53.5)">
-        <path id="ano-1803" fill-rule="evenodd" clip-rule="evenodd" d="${pYear}" />
+        <path id="ano-1803" fill="${color}" fill-rule="evenodd" clip-rule="evenodd" d="${pYear}" />
       </g>
     </g>
 
     <!-- Bloque Tipográfico Principal limpio: UNIVERSIDAD DE ANTIOQUIA -->
     <g transform="translate(224, 15) scale(1.44)">
-      <path id="texto-universidad" fill-rule="evenodd" clip-rule="evenodd" d="${pCleanText}" />
+      <path id="texto-universidad" fill="${color}" fill-rule="evenodd" clip-rule="evenodd" d="${pCleanText}" />
     </g>
 
     ${hasTM ? `
@@ -957,7 +960,7 @@ function initLogoStudio() {
 
     ${hasUnit ? `
     <!-- Dependencia / Unidad Académica (Times Bold, centrada inferiormente en el logosímbolo) -->
-    <text x="512" y="308" class="udea-subtext">${safeUnit}</text>
+    <text x="512" y="308" class="udea-subtext" fill="${sub}">${safeUnit}</text>
     ` : ''}
   </g>
 </svg>`;
@@ -968,13 +971,13 @@ function initLogoStudio() {
   <desc>Escudo con horquillado de 1922 arriba, leyenda UNIVERSIDAD DE ANTIOQUIA centrada debajo y año fundacional 1803. Uso solemne, sin dependencias.</desc>
   <style>
     .udea-fill { fill: ${color}; }
-  </style>
-  <g id="marca-udea-vertical" class="udea-fill">
+  </style>${bgRect}
+  <g id="marca-udea-vertical" class="udea-fill" fill="${color}">
     <!-- Escudo, Tipografía Institucional y Año 1803 -->
     <g transform="translate(29, 10)">
-      <path id="escudo-orla" fill-rule="evenodd" clip-rule="evenodd" d="${pShield}" />
-      <path id="texto-universidad" fill-rule="evenodd" clip-rule="evenodd" d="${pMainText}" />
-      <path id="ano-1803" fill-rule="evenodd" clip-rule="evenodd" d="${pYear}" />
+      <path id="escudo-orla" fill="${color}" fill-rule="evenodd" clip-rule="evenodd" d="${pShield}" />
+      <path id="texto-universidad" fill="${color}" fill-rule="evenodd" clip-rule="evenodd" d="${pMainText}" />
+      <path id="ano-1803" fill="${color}" fill-rule="evenodd" clip-rule="evenodd" d="${pYear}" />
     </g>
     ${hasTM ? `<text x="224" y="34" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="${color}">®</text>` : ''}
   </g>
@@ -986,10 +989,10 @@ function initLogoStudio() {
   <desc>Logotipo tipográfico oficial UNIVERSIDAD DE ANTIOQUIA en Times New Roman trazada. Uso aprobado por la Dirección de Comunicaciones.</desc>
   <style>
     .udea-fill { fill: ${color}; }
-  </style>
-  <g id="logotipo-universidad-de-antioquia" class="udea-fill">
+  </style>${bgRect}
+  <g id="logotipo-universidad-de-antioquia" class="udea-fill" fill="${color}">
     <g transform="translate(10, 5)">
-      <path id="logotipo-udea" fill-rule="evenodd" clip-rule="evenodd" d="${pCleanText}" />
+      <path id="logotipo-udea" fill="${color}" fill-rule="evenodd" clip-rule="evenodd" d="${pCleanText}" />
     </g>
     ${hasTM ? `<text x="536" y="36" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="${color}">®</text>` : ''}
   </g>
@@ -1001,9 +1004,9 @@ function initLogoStudio() {
   <desc>Logotipo simplificado UdeA en Roboto Slab Bold. Redes sociales y comunicación dirigida a estudiantes y públicos jóvenes.</desc>
   <style>
     .udea-fill { fill: ${color}; }
-  </style>
-  <g id="marca-udea-simplificada" class="udea-fill">
-    <path id="udea-simple" fill-rule="evenodd" clip-rule="evenodd" d="${pSimple}" />
+  </style>${bgRect}
+  <g id="marca-udea-simplificada" class="udea-fill" fill="${color}">
+    <path id="udea-simple" fill="${color}" fill-rule="evenodd" clip-rule="evenodd" d="${pSimple}" />
     ${hasTM ? `<text x="312" y="54" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="${color}">®</text>` : ''}
   </g>
 </svg>`;
@@ -1079,7 +1082,7 @@ function initLogoStudio() {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('SVG descargado exitosamente');
     });
   }
