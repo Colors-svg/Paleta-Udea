@@ -7,6 +7,7 @@
 
 - `Paleta-Udea/AGENTS.md` — guía de marca para agentes (reglas de oro, colores, tipografía, recursos).
 - `Paleta-Udea/MANUAL_IDENTIDAD_UDEA.md` — manual de identidad completo y normativo.
+- `Paleta-Udea/GUIA_DISENO_PRESENTACIONES_UDEA.md` — guía maestra para presentaciones vivas (patrón bio-geométrico, titulares bicolor, retícula 30/70, 16:9).
 - `Paleta-Udea/assets/brand-manifest.json` — manifiesto legible por máquinas: colores, tipografías,
   logo vectorial (viewBox, paths con IDs y bounding boxes), geometría exacta de los 3 layouts
   (horizontal / vertical / emblema) y reglas de uso. Incluye enlace a `tokens.json`.

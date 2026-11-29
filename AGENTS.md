@@ -8,6 +8,7 @@
 ## 1. Contexto Rápido
 - **Institución**: Universidad de Antioquia (Medellín, Colombia · Fundada en 1803).
 - **Manual de Marca Oficial**: [`MANUAL_IDENTIDAD_UDEA.md`](MANUAL_IDENTIDAD_UDEA.md).
+- **Guía Maestra de Presentaciones Vivas (Anexo 4)**: [`GUIA_DISENO_PRESENTACIONES_UDEA.md`](GUIA_DISENO_PRESENTACIONES_UDEA.md).
 - **Especificaciones JSON de Tokens de Color**: [`tokens.json`](tokens.json).
 - **Herramienta Interactiva en Vivo**: [Paleta UdeA & Estudio de Marca](https://colors-svg.github.io/Paleta-Udea/).
 
