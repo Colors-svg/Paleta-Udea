@@ -57,7 +57,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(255, 255, 255, 0.94);
+  background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-card);
@@ -70,45 +70,56 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
 }
 
 .navbar-brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   text-decoration: none;
   color: var(--text-main);
+  flex-shrink: 0;
 }
 
 .navbar-logo {
-  height: 38px;
+  height: 62px;
   width: auto;
   display: block;
+  transition: transform 0.2s ease;
+}
+
+.navbar-brand:hover .navbar-logo {
+  transform: scale(1.03);
 }
 
 .navbar-titles {
   display: flex;
   flex-direction: column;
+  gap: 2px;
 }
 
 .navbar-title {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
   color: var(--text-main);
 }
 
 .navbar-subtitle {
-  font-size: 11px;
-  color: var(--text-muted);
-  font-weight: 500;
+  font-size: 12.5px;
+  color: var(--udea-green-primary);
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .navbar-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 /* Botones genéricos */
@@ -1426,7 +1437,7 @@ img, svg {
   }
 
   .navbar-logo {
-    height: 32px;
+    height: 44px;
   }
 
   .navbar-titles {
@@ -1434,14 +1445,14 @@ img, svg {
   }
 
   .navbar-title {
-    font-size: 13px;
+    font-size: 15px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .navbar-subtitle {
-    font-size: 10px;
+    font-size: 11px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1995,4 +2006,93 @@ img, svg {
   border-radius: 4px;
   border: 1px solid #CBD5E1;
 }
+
+/* Selector de Marca Registrada ® y Guía de 4 Logos Oficiales */
+.studio-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.studio-toggle-row:hover {
+  border-color: var(--udea-green-primary);
+  background-color: #F0FDF4;
+}
+
+.studio-toggle-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--udea-green-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.studio-toggle-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.studio-toggle-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.studio-toggle-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.official-logos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.official-logo-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.official-logo-card h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--udea-green-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.official-logo-card p {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.official-logo-card .official-logo-note {
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  background-color: var(--bg-surface-subtle);
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-top: 4px;
+}
+
 

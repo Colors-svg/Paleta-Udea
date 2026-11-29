@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sistema Cromático Institucional — Universidad de Antioquia (UdeA)</title>
   <meta name="description" content="Manual de especificación técnica de color, correspondencia Pantone PMS, fórmulas digitales sRGB, valores de impresión CMYK y tokens de diseño para la Universidad de Antioquia.">
-  <link rel="stylesheet" href="styles.css?v=20261128_anexo4">
+  <link rel="stylesheet" href="styles.css?v=20261128_v2">
   <link rel="icon" type="image/svg+xml" href="assets/logo_universidad_de_antioquia.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -239,15 +239,26 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"></circle><path d="M6 15h12M8 19h8"></path></svg>
                 Vertical
               </button>
-              <button class="studio-seg-btn" data-layout="shield">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                Emblema Solo
+              <button class="studio-seg-btn" data-layout="wordmark">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+                Logotipo
               </button>
               <button class="studio-seg-btn" data-layout="simple">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="5"></rect><path d="M9 9v4.5a3 3 0 0 0 6 0V9"></path></svg>
                 Simplificado
               </button>
             </div>
+          </div>
+
+          <!-- Control 1b: Estructura con Marca Registrada ® -->
+          <div class="studio-group">
+            <label class="studio-toggle-row" for="studio-trademark-toggle">
+              <input type="checkbox" id="studio-trademark-toggle">
+              <div class="studio-toggle-text">
+                <span class="studio-toggle-title">Incluir marca registrada ®</span>
+                <span class="studio-toggle-desc">Obligatorio en prendas de vestir, uniformes, obsequios y promocionales.</span>
+              </div>
+            </label>
           </div>
 
           <!-- Control 2: Facultad o Unidad Académica -->
@@ -382,6 +393,36 @@
             <span>Heráldica institucional protegida · Grabado de Horacio Rodríguez (1922) · Trazo de alta fidelidad</span>
           </div>
         </main>
+      </div>
+
+      <!-- Guía Oficial de los 4 Logos Canónicos y Marca Registrada ® -->
+      <div class="official-logos-grid">
+        <article class="official-logo-card">
+          <h4>Logosímbolo vertical <span class="type-tag type-tag-must">Principal</span></h4>
+          <p>Se utiliza para la mayor parte del material de comunicación y promoción de la Universidad, tanto en impresos como en medios digitales. Es el logo por excelencia para propósitos formales y conmemorativos.</p>
+        </article>
+
+        <article class="official-logo-card">
+          <h4>Logosímbolo horizontal <span class="type-tag type-tag-must">Dependencias</span></h4>
+          <p>Se usa especialmente cuando el logosímbolo de la Universidad está en interacción con otros logos. Así mismo, cuando identifica el nombre de las dependencias académicas y administrativas.</p>
+        </article>
+
+        <article class="official-logo-card">
+          <h4>Logotipo "Universidad de Antioquia" <span class="type-tag">Especial</span></h4>
+          <p>Versión para piezas digitales e impresas donde se requiere que sobresalga el nombre institucional, en transmisiones vía streaming, usos de tamaño reducido donde el escudo pierda visibilidad o campañas especiales.</p>
+          <span class="official-logo-note">Uso aprobado por Diseño · Dirección de Comunicaciones</span>
+        </article>
+
+        <article class="official-logo-card">
+          <h4>Logotipo "UdeA" simplificado <span class="type-tag">Digital / Joven</span></h4>
+          <p>Versión simplificada en tipografía complementaria Roboto Slab Bold, usada especialmente en redes sociales y comunicación interna/externa dirigida a estudiantes, públicos jóvenes y campañas especiales.</p>
+          <span class="official-logo-note">Uso aprobado por Diseño · Dirección de Comunicaciones</span>
+        </article>
+
+        <article class="official-logo-card">
+          <h4>Identidad Visual con marca ® <span class="type-tag type-tag-must">Merchandising</span></h4>
+          <p>El uso del logosímbolo o logotipo de la Universidad de Antioquia en prendas de vestir (ropa deportiva, uniformes de trabajo, entre otras), obsequios institucionales y productos promocionales o publicitarios siempre debe incluir el signo de marca registrada ®.</p>
+        </article>
       </div>
     </section>
 
@@ -724,7 +765,7 @@
     <span id="toast-text">Copiado al portapapeles</span>
   </div>
 
-  <script src="assets/udea-paths.js?v=20261128_anexo4" defer></script>
-  <script src="app.js?v=20261128_anexo4" defer></script>
+  <script src="assets/udea-paths.js?v=20261128_v2" defer></script>
+  <script src="app.js?v=20261128_v2" defer></script>
 </body>
 </html>

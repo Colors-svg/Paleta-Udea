@@ -593,15 +593,17 @@ function initLogoStudio() {
 
   // Estado del Estudio
   const studioState = {
-    layout: 'horizontal', // 'horizontal' | 'vertical' | 'shield'
+    layout: 'horizontal', // 'horizontal' | 'vertical' | 'wordmark' | 'simple'
     unitText: 'Facultad de Ingeniería',
     logoColor: '#026937',
     bgColor: 'transparent',
+    includeTrademark: false,
     zoom: 1
   };
 
   // Referencias a elementos UI
   const layoutButtons = document.querySelectorAll('#studio-layout-control .studio-seg-btn');
+  const trademarkToggle = document.getElementById('studio-trademark-toggle');
   const unitSelect = document.getElementById('studio-unit-select');
   const customWrapper = document.getElementById('studio-custom-wrapper');
   const customInput = document.getElementById('studio-custom-text');
@@ -789,6 +791,13 @@ function initLogoStudio() {
     });
   });
 
+  if (trademarkToggle) {
+    trademarkToggle.addEventListener('change', () => {
+      studioState.includeTrademark = !!trademarkToggle.checked;
+      renderStudioSVG();
+    });
+  }
+
   // Selector de Dependencia
   if (unitSelect) {
     unitSelect.addEventListener('change', () => {
@@ -895,18 +904,20 @@ function initLogoStudio() {
   function generateSVGString() {
     const pShield = window.UDEA_PATHS['escudo-emblema-horquillado'];
     const pMainText = window.UDEA_PATHS['texto-universidad-de-antioquia'];
+    const pCleanText = window.UDEA_PATHS['logotipo-universidad-de-antioquia'] || pMainText;
     const pYear = window.UDEA_PATHS['texto-ano-1803'];
     const pSimple = window.UDEA_PATHS['marca-udea-simplificada'];
     const color = studioState.logoColor;
     const unit = studioState.unitText;
     const layout = studioState.layout;
+    const hasTM = !!studioState.includeTrademark;
     const sub = unitFill();
     const safeUnit = escapeXml(unit);
 
     if (layout === 'horizontal') {
       // Horizontal institucional oficial (Manual §2.1):
       // - Escudo horquillado con año fundacional 1803 a la izquierda.
-      // - Bloque UNIVERSIDAD DE ANTIOQUIA a la derecha con proporción oficial.
+      // - Bloque UNIVERSIDAD DE ANTIOQUIA limpio (sin cortes ni líneas blancas) a la derecha.
       // - Nombre de la dependencia centrado en la parte inferior de todo el logosímbolo en Times New Roman Bold (#35944B o blanco en oscuros).
       const hasUnit = unit && unit.length > 0;
       const fs = unitFontSize(unit);
@@ -934,10 +945,15 @@ function initLogoStudio() {
       </g>
     </g>
 
-    <!-- Bloque Tipográfico Principal: UNIVERSIDAD DE ANTIOQUIA -->
-    <g transform="translate(158, -774) scale(4.55)">
-      <path id="texto-universidad" fill-rule="evenodd" clip-rule="evenodd" d="${pMainText}" />
+    <!-- Bloque Tipográfico Principal limpio: UNIVERSIDAD DE ANTIOQUIA -->
+    <g transform="translate(224, 15) scale(1.44)">
+      <path id="texto-universidad" fill-rule="evenodd" clip-rule="evenodd" d="${pCleanText}" />
     </g>
+
+    ${hasTM ? `
+    <!-- Signo de Marca Registrada ® -->
+    <text x="1002" y="54" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="${color}">®</text>
+    ` : ''}
 
     ${hasUnit ? `
     <!-- Dependencia / Unidad Académica (Times Bold, centrada inferiormente en el logosímbolo) -->
@@ -960,35 +976,35 @@ function initLogoStudio() {
       <path id="texto-universidad" fill-rule="evenodd" clip-rule="evenodd" d="${pMainText}" />
       <path id="ano-1803" fill-rule="evenodd" clip-rule="evenodd" d="${pYear}" />
     </g>
+    ${hasTM ? `<text x="224" y="34" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="${color}">®</text>` : ''}
   </g>
 </svg>`;
-    } else if (layout === 'shield') {
-      // Disposición Emblema Solo (Sello Heráldico puro, año pegado al ornamento: no hay bloque UNIVERSIDAD debajo)
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 163" width="202" height="163">
-  <title>Emblema UdeA — sello heráldico</title>
-  <desc>Escudo ovalado con ancla, cinta de Medellín y blandones, orla de horquillado ornamental y año 1803 pegado al ornamento. Sin leyendas.</desc>
+    } else if (layout === 'wordmark') {
+      // Logotipo "Universidad de Antioquia" (oficial: piezas digitales, streaming, reducción extrema y campañas)
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 568 176" width="568" height="176">
+  <title>Logotipo Universidad de Antioquia</title>
+  <desc>Logotipo tipográfico oficial UNIVERSIDAD DE ANTIOQUIA en Times New Roman trazada. Uso aprobado por la Dirección de Comunicaciones.</desc>
   <style>
     .udea-fill { fill: ${color}; }
   </style>
-  <g id="emblema-udea-solo" class="udea-fill">
-    <g transform="translate(0, -7.17) scale(0.8794)">
-      <path id="escudo-orla-horquillado" fill-rule="evenodd" clip-rule="evenodd" d="${pShield}" />
+  <g id="logotipo-universidad-de-antioquia" class="udea-fill">
+    <g transform="translate(10, 5)">
+      <path id="logotipo-udea" fill-rule="evenodd" clip-rule="evenodd" d="${pCleanText}" />
     </g>
-    <g transform="translate(0, -51.47) scale(0.8794)">
-      <path id="ano-1803" fill-rule="evenodd" clip-rule="evenodd" d="${pYear}" />
-    </g>
+    ${hasTM ? `<text x="536" y="36" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="${color}">®</text>` : ''}
   </g>
 </svg>`;
     } else {
-      // Marca Simplificada UdeA (Roboto Slab Bold, solo avatar/texto corto)
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 28 314 104" width="314" height="104">
-  <title>UdeA — marca simplificada</title>
-  <desc>Logotipo simplificado UdeA en Roboto Slab Bold. Uso informal, avatares y espacios reducidos.</desc>
+      // Marca Simplificada UdeA (Roboto Slab Bold, redes sociales, públicos jóvenes y campañas)
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 28 336 104" width="336" height="104">
+  <title>UdeA — logotipo simplificado</title>
+  <desc>Logotipo simplificado UdeA en Roboto Slab Bold. Redes sociales y comunicación dirigida a estudiantes y públicos jóvenes.</desc>
   <style>
     .udea-fill { fill: ${color}; }
   </style>
   <g id="marca-udea-simplificada" class="udea-fill">
     <path id="udea-simple" fill-rule="evenodd" clip-rule="evenodd" d="${pSimple}" />
+    ${hasTM ? `<text x="312" y="54" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="${color}">®</text>` : ''}
   </g>
 </svg>`;
     }
@@ -1022,13 +1038,16 @@ function initLogoStudio() {
     if (dimensionsLabel) {
       let base;
       if (studioState.layout === 'horizontal') {
-        base = `Horizontal Oficial · ${studioState.unitText || 'Universidad de Antioquia'}`;
+        base = `Logosímbolo Horizontal · ${studioState.unitText || 'Universidad de Antioquia'}`;
       } else if (studioState.layout === 'vertical') {
-        base = 'Vertical Clásico · uso solemne (sin dependencia)';
-      } else if (studioState.layout === 'shield') {
-        base = 'Emblema y Sello Ornamental UdeA (1803)';
+        base = 'Logosímbolo Vertical · uso principal y solemne (sin dependencia)';
+      } else if (studioState.layout === 'wordmark') {
+        base = 'Logotipo "Universidad de Antioquia" · streaming y reducción';
       } else {
-        base = 'Simplificado UdeA · Roboto Slab Bold';
+        base = 'Logotipo "UdeA" Simplificado · Roboto Slab Bold';
+      }
+      if (studioState.includeTrademark) {
+        base += ' · Marca ®';
       }
       dimensionsLabel.textContent = lowContrast
         ? `${base} · Contraste bajo: cambia el fondo o el color`
@@ -1160,7 +1179,7 @@ function initSlideStudio() {
     if (!window.UDEA_PATHS) return '';
     const pShield = window.UDEA_PATHS['escudo-emblema-horquillado'];
     const pYear = window.UDEA_PATHS['texto-ano-1803'];
-    const pMainText = window.UDEA_PATHS['texto-universidad-de-antioquia'];
+    const pCleanText = window.UDEA_PATHS['logotipo-universidad-de-antioquia'] || window.UDEA_PATHS['texto-universidad-de-antioquia'];
     const pSimple = window.UDEA_PATHS['marca-udea-simplificada'];
 
     if (variant === 'horizontal') {
@@ -1172,14 +1191,14 @@ function initSlideStudio() {
             <path fill-rule="evenodd" clip-rule="evenodd" d="${pYear}" />
           </g>
         </g>
-        <g transform="translate(158, -774) scale(4.55)">
-          <path fill-rule="evenodd" clip-rule="evenodd" d="${pMainText}" />
+        <g transform="translate(224, 15) scale(1.44)">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="${pCleanText}" />
         </g>
       </g>`;
     } else if (variant === 'wordmark') {
-      const s = targetWidth / 171.5;
-      return `<g transform="translate(${x}, ${y}) scale(${s}) translate(-15.2, -179.0)" fill="${color}">
-        <path fill-rule="evenodd" clip-rule="evenodd" d="${pMainText}" />
+      const s = targetWidth / 538;
+      return `<g transform="translate(${x}, ${y}) scale(${s})" fill="${color}">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="${pCleanText}" />
       </g>`;
     } else if (variant === 'simple') {
       const s = targetWidth / 314;
